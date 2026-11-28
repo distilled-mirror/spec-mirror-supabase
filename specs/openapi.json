@@ -12623,6 +12623,16 @@
           "201": {
             "description": ""
           },
+          "400": {
+            "description": "The project does not have the PITR add-on, or the request cannot be fulfilled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanGateErrorBody"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Unauthorized"
           },
@@ -13945,7 +13955,7 @@
                 "description": "Entitlement feature key that failed the check"
               },
               "upgrade_url": {
-                "description": "Billing page URL for the organization, present when the org is resolvable",
+                "description": "Dashboard URL where the feature can be unlocked: the organization billing page, or the project add-ons page when a per-project add-on is missing. Present when the organization or project is resolvable",
                 "type": "string"
               }
             },

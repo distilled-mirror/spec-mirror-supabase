@@ -13685,6 +13685,8 @@
               "auth:write": "Write access to auth",
               "database:read": "Read access to database",
               "database:write": "Write access to database",
+              "database_token_access:read": "Read access to database token access",
+              "database_token_access:write": "Write access to database token access",
               "domains:read": "Read access to domains",
               "domains:write": "Write access to domains",
               "edge_functions:read": "Read access to edge functions",
@@ -15293,13 +15295,63 @@
               "RESTARTING",
               "RUNNING"
             ]
+          },
+          "api_errors": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": {
+                  "type": "string",
+                  "enum": [
+                    "clone",
+                    "pull",
+                    "health",
+                    "configure",
+                    "migrate",
+                    "seed",
+                    "deploy"
+                  ]
+                },
+                "method": {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                "path": {
+                  "type": "string",
+                  "maxLength": 512
+                },
+                "status_code": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 599,
+                  "description": "HTTP status code of the response, or 0 if the request timed out"
+                }
+              },
+              "required": [
+                "step",
+                "method",
+                "path",
+                "status_code"
+              ]
+            },
+            "description": "Management API errors of the run so far. For each step whose status is in the request, these replace its stored errors, or clear them if none are listed. Errors of a step without a status in the request are ignored."
           }
         },
         "example": {
           "clone": "RUNNING",
           "configure": "RUNNING",
           "migrate": "RUNNING",
-          "deploy": "CREATED"
+          "deploy": "CREATED",
+          "api_errors": [
+            {
+              "step": "configure",
+              "method": "PUT",
+              "path": "/v1/projects/abcdefghijklmnopqrst/config/auth",
+              "status_code": 503
+            }
+          ]
         }
       },
       "UpdateRunStatusResponse_Output": {

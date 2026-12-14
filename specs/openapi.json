@@ -72,7 +72,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -174,7 +174,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -266,7 +266,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -360,7 +360,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -454,7 +454,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -545,7 +545,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -629,7 +629,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -736,7 +736,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -865,7 +865,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -972,7 +972,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "platform-compute"
         ],
         "x-oauth-scope": "organizations:read",
         "x-scalar-stability": "experimental"
@@ -1838,7 +1838,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -1917,7 +1917,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2006,7 +2006,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2085,7 +2085,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2783,7 +2783,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2873,7 +2873,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -2936,7 +2936,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -3014,7 +3014,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -3090,7 +3090,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3165,7 +3165,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3250,7 +3250,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3325,7 +3325,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3400,7 +3400,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -3414,7 +3414,6 @@
     },
     "/v1/projects/{ref}/jit-access": {
       "get": {
-        "description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
         "operationId": "v1-get-jit-access-config",
         "parameters": [
           {
@@ -3510,10 +3509,6 @@
           {
             "name": "OAuth scope: database:read",
             "position": "after"
-          },
-          {
-            "name": "Beta",
-            "position": "before"
           }
         ],
         "x-endpoint-owners": [
@@ -3525,11 +3520,9 @@
             "project_admin_read"
           ]
         ],
-        "x-oauth-scope": "database:read",
-        "x-scalar-stability": "experimental"
+        "x-oauth-scope": "database:read"
       },
       "put": {
-        "description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage.",
         "operationId": "v1-update-jit-access-config",
         "parameters": [
           {
@@ -3635,10 +3628,6 @@
           {
             "name": "OAuth scope: database:write",
             "position": "after"
-          },
-          {
-            "name": "Beta",
-            "position": "before"
           }
         ],
         "x-endpoint-owners": [
@@ -3650,8 +3639,7 @@
             "project_admin_write"
           ]
         ],
-        "x-oauth-scope": "database:write",
-        "x-scalar-stability": "experimental"
+        "x-oauth-scope": "database:write"
       }
     },
     "/v1/projects/{ref}/network-bans/retrieve": {
@@ -3718,7 +3706,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-networking"
         ],
         "x-fga-permissions": [
           [
@@ -3793,7 +3781,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-networking"
         ],
         "x-fga-permissions": [
           [
@@ -3871,7 +3859,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-networking"
         ],
         "x-fga-permissions": [
           [
@@ -3945,7 +3933,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -4028,7 +4016,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -4113,7 +4101,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -4272,7 +4260,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -4354,7 +4342,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -4424,7 +4412,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "data-api"
         ],
         "x-fga-permissions": [
           [
@@ -4505,7 +4493,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "data-api"
         ],
         "x-fga-permissions": [
           [
@@ -4637,8 +4625,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra",
-          "dev-workflows"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -4999,7 +4986,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5082,7 +5069,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5163,7 +5150,8 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "control-plane",
+          "cli"
         ],
         "x-fga-permissions": [
           [
@@ -5255,7 +5243,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5321,7 +5309,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5425,7 +5413,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5529,7 +5517,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-networking",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -5615,7 +5603,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -5691,7 +5679,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -5776,7 +5764,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -5847,7 +5835,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra",
+          "managed-postgres",
           "support-tooling"
         ],
         "x-fga-permissions": [
@@ -5910,7 +5898,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra",
+          "managed-postgres",
           "support-tooling"
         ],
         "x-fga-permissions": [
@@ -6003,7 +5991,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -6076,7 +6064,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -6202,7 +6190,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -7199,7 +7187,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-compute",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -7258,7 +7246,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "platform-compute",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -7325,7 +7313,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -7392,7 +7380,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -7451,7 +7439,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -8485,7 +8473,7 @@
     },
     "/v1/projects/{ref}/analytics/endpoints/metrics": {
       "get": {
-        "description": "Prometheus scrape endpoint. Returns metrics of a customer project in the Prometheus open exposition format.",
+        "description": "This Prometheus scrape endpoint returns the metrics of a project in the Prometheus or OpenMetrics text format. It accepts a Management API access token.\n\nUse a scoped access token with **Logs** set to **Read only**. By default, this endpoint accepts up to 10 requests per minute for each user and project. All the scrape jobs that use your tokens for the same project share this limit, so keep the scrapes of one project at 10 requests per minute or fewer.\n\nWithout `instance_id`, the response contains the metrics of the primary database. Set `instance_id` to the project ref for the primary database, or to the identifier of an active read replica of the project. Any other value returns a 404.\n\nThe endpoint returns the full set of metrics on each request, so scrape once per minute.\n\nExample Prometheus scrape configuration:\n\n```yaml\nscrape_configs:\n  - job_name: supabase\n    scrape_interval: 60s\n    scrape_timeout: 15s\n    scheme: https\n    metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/endpoints/metrics\n    authorization:\n      type: Bearer\n      credentials: 'YOUR_ACCESS_TOKEN'\n    static_configs:\n      - targets: ['api.supabase.com:443']\n  # To scrape a read replica, uncomment this job:\n  # - job_name: supabase-read-replica\n  #   scrape_interval: 60s\n  #   scrape_timeout: 15s\n  #   scheme: https\n  #   metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/endpoints/metrics\n  #   params:\n  #     instance_id: ['YOUR_READ_REPLICA_ID']\n  #   authorization:\n  #     type: Bearer\n  #     credentials: 'YOUR_ACCESS_TOKEN'\n  #   static_configs:\n  #     - targets: ['api.supabase.com:443']\n```\n\nReplace `YOUR_PROJECT_REF` with your project ref, and `YOUR_ACCESS_TOKEN` with your token.\n\nThe request to the project times out after 10 seconds, so set `scrape_timeout` to more than 10 seconds.\n\nTo scrape a read replica, uncomment the `supabase-read-replica` job and replace `YOUR_READ_REPLICA_ID` with the identifier of the read replica. The job sends it as the `instance_id` query parameter.\n\nFor setup guides and dashboards, see the [Metrics API documentation](https://supabase.com/docs/guides/observability/metrics).",
         "operationId": "v1-scrape-project-metrics",
         "parameters": [
           {
@@ -8498,6 +8486,15 @@
               "maxLength": 20,
               "pattern": "^[a-z]+$",
               "example": "abcdefghijklmnopqrst",
+              "type": "string"
+            }
+          },
+          {
+            "name": "instance_id",
+            "required": false,
+            "in": "query",
+            "description": "Identifier of the instance to scrape, either the project ref/primary database identifier or a read replica identifier. Defaults to the project ref.",
+            "schema": {
               "type": "string"
             }
           }
@@ -8526,6 +8523,9 @@
           },
           "403": {
             "description": "Forbidden action"
+          },
+          "404": {
+            "description": "`instance_id` is not the project ref or an active read replica of the project"
           },
           "429": {
             "description": "Rate limit exceeded"
@@ -8633,7 +8633,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "cli"
         ],
         "x-fga-permissions": [
           [
@@ -8705,7 +8705,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "dev-workflows"
+          "cli"
         ],
         "x-fga-permissions": [
           [
@@ -8774,7 +8774,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -8852,7 +8852,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -8930,7 +8930,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -9000,7 +9000,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -9078,7 +9078,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -9157,7 +9157,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -9380,8 +9380,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "control-plane",
-          "infra"
+          "control-plane"
         ],
         "x-fga-permissions": [
           [
@@ -9528,7 +9527,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -10302,6 +10301,15 @@
             }
           },
           {
+            "name": "source_sha256",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7",
+              "type": "string"
+            }
+          },
+          {
             "name": "ezbr_sha256",
             "required": false,
             "in": "query",
@@ -10570,6 +10578,16 @@
               "example": false,
               "type": "string"
             }
+          },
+          {
+            "name": "forceBundle",
+            "required": false,
+            "in": "query",
+            "description": "forces bundle generation regardless of source changes\n\nTruthy values: `true`, `1`, `yes`, `on`, `y`, `enabled`\n\nFalsy values: `false`, `0`, `no`, `off`, `n`, `disabled`",
+            "schema": {
+              "example": false,
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -10801,6 +10819,15 @@
             "in": "query",
             "schema": {
               "example": "import_map.json",
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_sha256",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "44c691990518d25498f0fd80cf6631ecf2b58eb9c5eb2a087dd1688f2904dac7",
               "type": "string"
             }
           },
@@ -11154,7 +11181,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -11227,7 +11254,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -11289,7 +11316,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -11351,7 +11378,7 @@
         ],
         "x-endpoint-owners": [
           "control-plane",
-          "infra"
+          "platform-compute"
         ],
         "x-fga-permissions": [
           [
@@ -11546,7 +11573,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "managed-postgres",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -11618,7 +11645,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -11694,7 +11721,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -11762,7 +11789,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "managed-postgres",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -11839,7 +11866,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "managed-postgres",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -11916,7 +11943,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra",
+          "managed-postgres",
           "control-plane"
         ],
         "x-fga-permissions": [
@@ -12581,7 +12608,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12659,7 +12686,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12734,7 +12761,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12810,7 +12837,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12879,7 +12906,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -12968,7 +12995,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -13068,7 +13095,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -13136,7 +13163,7 @@
           }
         ],
         "x-endpoint-owners": [
-          "infra"
+          "managed-postgres"
         ],
         "x-fga-permissions": [
           [
@@ -14502,7 +14529,8 @@
                       "enum": [
                         "AWS",
                         "AWS_K8S",
-                        "AWS_NIMBUS"
+                        "AWS_NIMBUS",
+                        "AWS_SPARK"
                       ]
                     },
                     "status": {
@@ -14602,7 +14630,8 @@
                       "enum": [
                         "AWS",
                         "AWS_K8S",
-                        "AWS_NIMBUS"
+                        "AWS_NIMBUS",
+                        "AWS_SPARK"
                       ]
                     },
                     "status": {
@@ -15032,7 +15061,8 @@
             "type": "string"
           },
           "primary_email": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "username": {
             "type": "string"
@@ -15209,6 +15239,43 @@
           "updated_at"
         ]
       },
+      "ActionRunApiError": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string",
+            "enum": [
+              "clone",
+              "pull",
+              "health",
+              "configure",
+              "migrate",
+              "seed",
+              "deploy"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "status_code": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 599,
+            "description": "HTTP status code of the response, or 0 if the request timed out"
+          }
+        },
+        "required": [
+          "step",
+          "method",
+          "path",
+          "status_code"
+        ]
+      },
       "UpdateRunStatusBody": {
         "type": "object",
         "properties": {
@@ -15300,41 +15367,7 @@
             "maxItems": 200,
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "step": {
-                  "type": "string",
-                  "enum": [
-                    "clone",
-                    "pull",
-                    "health",
-                    "configure",
-                    "migrate",
-                    "seed",
-                    "deploy"
-                  ]
-                },
-                "method": {
-                  "type": "string",
-                  "maxLength": 16
-                },
-                "path": {
-                  "type": "string",
-                  "maxLength": 512
-                },
-                "status_code": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 599,
-                  "description": "HTTP status code of the response, or 0 if the request timed out"
-                }
-              },
-              "required": [
-                "step",
-                "method",
-                "path",
-                "status_code"
-              ]
+              "$ref": "#/components/schemas/ActionRunApiError"
             },
             "description": "Management API errors of the run so far. For each step whose status is in the request, these replace its stored errors, or clear them if none are listed. Errors of a step without a status in the request are ignored."
           }
@@ -16900,6 +16933,36 @@
                       "type": "string",
                       "enum": [
                         "table_using_reg_type"
+                      ]
+                    },
+                    "schema_name": {
+                      "type": "string"
+                    },
+                    "table_name": {
+                      "type": "string"
+                    },
+                    "column_name": {
+                      "type": "string"
+                    },
+                    "type_name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "schema_name",
+                    "table_name",
+                    "column_name",
+                    "type_name"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "table_using_aclitem_type"
                       ]
                     },
                     "schema_name": {
@@ -20023,7 +20086,10 @@
           "jwks_url": {
             "type": "string"
           },
-          "custom_jwks": {}
+          "custom_jwks": {
+            "deprecated": true,
+            "description": "Deprecated: has no effect. Signing keys are only resolved from `jwks_url` or `oidc_issuer_url`."
+          }
         },
         "example": {
           "oidc_issuer_url": "https://login.acme.com",
@@ -20050,6 +20116,8 @@
             "nullable": true
           },
           "custom_jwks": {
+            "deprecated": true,
+            "description": "Deprecated: has no effect. Signing keys are only resolved from `jwks_url` or `oidc_issuer_url`.",
             "nullable": true
           },
           "resolved_jwks": {
@@ -21940,6 +22008,9 @@
           },
           "ezbr_sha256": {
             "type": "string"
+          },
+          "source_sha256": {
+            "type": "string"
           }
         },
         "required": [
@@ -22107,6 +22178,9 @@
                 },
                 "ezbr_sha256": {
                   "type": "string"
+                },
+                "source_sha256": {
+                  "type": "string"
                 }
               },
               "required": [
@@ -22228,6 +22302,9 @@
           },
           "ezbr_sha256": {
             "type": "string"
+          },
+          "source_sha256": {
+            "type": "string"
           }
         },
         "required": [
@@ -22288,6 +22365,9 @@
             "type": "string"
           },
           "ezbr_sha256": {
+            "type": "string"
+          },
+          "source_sha256": {
             "type": "string"
           }
         },

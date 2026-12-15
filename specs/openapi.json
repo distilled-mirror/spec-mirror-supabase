@@ -1217,6 +1217,14 @@
             }
           },
           {
+            "name": "idp_hint",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "resource",
             "required": false,
             "in": "query",
@@ -8471,9 +8479,9 @@
         ]
       }
     },
-    "/v1/projects/{ref}/analytics/endpoints/metrics": {
+    "/v1/projects/{ref}/analytics/metrics": {
       "get": {
-        "description": "This Prometheus scrape endpoint returns the metrics of a project in the Prometheus or OpenMetrics text format. It accepts a Management API access token.\n\nUse a scoped access token with **Logs** set to **Read only**. By default, this endpoint accepts up to 10 requests per minute for each user and project. All the scrape jobs that use your tokens for the same project share this limit, so keep the scrapes of one project at 10 requests per minute or fewer.\n\nWithout `instance_id`, the response contains the metrics of the primary database. Set `instance_id` to the project ref for the primary database, or to the identifier of an active read replica of the project. Any other value returns a 404.\n\nThe endpoint returns the full set of metrics on each request, so scrape once per minute.\n\nExample Prometheus scrape configuration:\n\n```yaml\nscrape_configs:\n  - job_name: supabase\n    scrape_interval: 60s\n    scrape_timeout: 15s\n    scheme: https\n    metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/endpoints/metrics\n    authorization:\n      type: Bearer\n      credentials: 'YOUR_ACCESS_TOKEN'\n    static_configs:\n      - targets: ['api.supabase.com:443']\n  # To scrape a read replica, uncomment this job:\n  # - job_name: supabase-read-replica\n  #   scrape_interval: 60s\n  #   scrape_timeout: 15s\n  #   scheme: https\n  #   metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/endpoints/metrics\n  #   params:\n  #     instance_id: ['YOUR_READ_REPLICA_ID']\n  #   authorization:\n  #     type: Bearer\n  #     credentials: 'YOUR_ACCESS_TOKEN'\n  #   static_configs:\n  #     - targets: ['api.supabase.com:443']\n```\n\nReplace `YOUR_PROJECT_REF` with your project ref, and `YOUR_ACCESS_TOKEN` with your token.\n\nThe request to the project times out after 10 seconds, so set `scrape_timeout` to more than 10 seconds.\n\nTo scrape a read replica, uncomment the `supabase-read-replica` job and replace `YOUR_READ_REPLICA_ID` with the identifier of the read replica. The job sends it as the `instance_id` query parameter.\n\nFor setup guides and dashboards, see the [Metrics API documentation](https://supabase.com/docs/guides/observability/metrics).",
+        "description": "This Prometheus scrape endpoint returns the metrics of a project in the Prometheus or OpenMetrics text format. It accepts a Management API access token.\n\nUse a scoped access token with **Logs** set to **Read only**. By default, this endpoint accepts up to 10 requests per minute for each user and project. All the scrape jobs that use your tokens for the same project share this limit, so keep the scrapes of one project at 10 requests per minute or fewer.\n\nWithout `instance_id`, the response contains the metrics of the primary database. Set `instance_id` to the project ref for the primary database, or to the identifier of an active read replica of the project. Any other value returns a 404.\n\nThe endpoint returns the full set of metrics on each request, so scrape once per minute.\n\nExample Prometheus scrape configuration:\n\n```yaml\nscrape_configs:\n  - job_name: supabase\n    scrape_interval: 60s\n    scrape_timeout: 15s\n    scheme: https\n    metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics\n    authorization:\n      type: Bearer\n      credentials: 'YOUR_ACCESS_TOKEN'\n    static_configs:\n      - targets: ['api.supabase.com:443']\n  # To scrape a read replica, uncomment this job:\n  # - job_name: supabase-read-replica\n  #   scrape_interval: 60s\n  #   scrape_timeout: 15s\n  #   scheme: https\n  #   metrics_path: /v1/projects/YOUR_PROJECT_REF/analytics/metrics\n  #   params:\n  #     instance_id: ['YOUR_READ_REPLICA_ID']\n  #   authorization:\n  #     type: Bearer\n  #     credentials: 'YOUR_ACCESS_TOKEN'\n  #   static_configs:\n  #     - targets: ['api.supabase.com:443']\n```\n\nReplace `YOUR_PROJECT_REF` with your project ref, and `YOUR_ACCESS_TOKEN` with your token.\n\nThe request to the project times out after 10 seconds, so set `scrape_timeout` to more than 10 seconds.\n\nTo scrape a read replica, uncomment the `supabase-read-replica` job and replace `YOUR_READ_REPLICA_ID` with the identifier of the read replica. The job sends it as the `instance_id` query parameter.\n\nFor setup guides and dashboards, see the [Metrics API documentation](https://supabase.com/docs/guides/observability/metrics).",
         "operationId": "v1-scrape-project-metrics",
         "parameters": [
           {
@@ -8540,6 +8548,96 @@
           }
         ],
         "summary": "Scrape a project's metrics",
+        "tags": [
+          "Analytics"
+        ],
+        "x-badges": [
+          {
+            "name": "OAuth scope: analytics:read",
+            "position": "after"
+          }
+        ],
+        "x-endpoint-owners": [
+          "observability"
+        ],
+        "x-fga-permissions": [
+          [
+            "analytics_logs_read"
+          ]
+        ],
+        "x-oauth-scope": "analytics:read"
+      }
+    },
+    "/v1/projects/{ref}/analytics/endpoints/metrics": {
+      "get": {
+        "deprecated": true,
+        "description": "This path is deprecated. Use `GET /v1/projects/{ref}/analytics/metrics` instead. Both paths return the same response and share one rate limit.",
+        "operationId": "v1-scrape-project-metrics-legacy",
+        "parameters": [
+          {
+            "name": "ref",
+            "required": true,
+            "in": "path",
+            "description": "Project ref",
+            "schema": {
+              "minLength": 20,
+              "maxLength": 20,
+              "pattern": "^[a-z]+$",
+              "example": "abcdefghijklmnopqrst",
+              "type": "string"
+            }
+          },
+          {
+            "name": "instance_id",
+            "required": false,
+            "in": "query",
+            "description": "Identifier of the instance to scrape, either the project ref/primary database identifier or a read replica identifier. Defaults to the project ref.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Prometheus / OpenMetrics text exposition",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/openmetrics-text": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Project must be active and healthy, or metrics are not available for this project"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "404": {
+            "description": "`instance_id` is not the project ref or an active read replica of the project"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Failed to fetch project's metrics"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Scrape a project's metrics (deprecated path)",
         "tags": [
           "Analytics"
         ],

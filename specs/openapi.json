@@ -7858,6 +7858,74 @@
         "x-internal": true
       }
     },
+    "/v1/projects/{ref}/oauth/token": {
+      "post": {
+        "description": "RFC 8693 token exchange (`urn:ietf:params:oauth:grant-type:token-exchange`). Trades a Vercel Integrations OIDC token for a short-lived JWT signed with the project key, which project services such as Auth admin and Edge Functions accept. Needs no client credentials: the subject token is the credential. Use `/v1/oauth/token` for Management API tokens.\n\nThis endpoint is currently in its **Beta** stage.",
+        "operationId": "v1-exchange-project-token",
+        "parameters": [
+          {
+            "name": "ref",
+            "required": true,
+            "in": "path",
+            "description": "Project ref",
+            "schema": {
+              "minLength": 20,
+              "maxLength": 20,
+              "pattern": "^[a-z]+$",
+              "example": "abcdefghijklmnopqrst",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectOAuthTokenBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectOAuthTokenResponse_Output"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden action"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        },
+        "summary": "Exchange a workload token for a short-lived project JWT",
+        "tags": [
+          "OAuth"
+        ],
+        "x-badges": [
+          {
+            "name": "Beta",
+            "position": "before"
+          }
+        ],
+        "x-endpoint-owners": [
+          "auth",
+          "control-plane"
+        ],
+        "x-internal": true,
+        "x-scalar-stability": "experimental"
+      }
+    },
     "/v1/projects/{ref}/advisors/performance": {
       "get": {
         "description": "This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.",
@@ -20711,6 +20779,68 @@
           "expires_at",
           "created_at",
           "created_by"
+        ]
+      },
+      "ProjectOAuthTokenBody": {
+        "type": "object",
+        "properties": {
+          "grant_type": {
+            "description": "Must be urn:ietf:params:oauth:grant-type:token-exchange.",
+            "type": "string"
+          },
+          "subject_token": {
+            "description": "Token to exchange. Beta - accepts Vercel Integrations OIDC tokens.",
+            "type": "string"
+          },
+          "subject_token_type": {
+            "description": "Accepted values depend on the issuer. Vercel Integrations uses urn:ietf:params:oauth:token-type:jwt.",
+            "type": "string"
+          },
+          "requested_token_type": {
+            "description": "Only urn:ietf:params:oauth:token-type:access_token is supported.",
+            "type": "string"
+          },
+          "audience": {
+            "description": "When given, must equal the project ref in the path.",
+            "type": "string"
+          }
+        },
+        "example": {
+          "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+          "subject_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.example.signature",
+          "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+        }
+      },
+      "ProjectOAuthTokenResponse_Output": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "description": "JWT signed with the project key."
+          },
+          "issued_token_type": {
+            "type": "string",
+            "enum": [
+              "urn:ietf:params:oauth:token-type:access_token"
+            ]
+          },
+          "token_type": {
+            "type": "string",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expires_in": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "access_token",
+          "issued_token_type",
+          "token_type",
+          "expires_in"
         ]
       },
       "V1ProjectAdvisorsResponse_Output": {

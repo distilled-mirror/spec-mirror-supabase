@@ -25266,6 +25266,7 @@
                       "infra_compute_size": {
                         "type": "string",
                         "enum": [
+                          "spark",
                           "pico",
                           "nano",
                           "micro",
